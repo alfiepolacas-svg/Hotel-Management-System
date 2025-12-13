@@ -1,0 +1,16 @@
+{
+    "hotel_name": "Grand Hotel Manila",
+    "hotel_email": "info@grandhotelmanila.com",
+    "hotel_phone": "+63 2 1234 5678",
+    "check_in_time": "14:00",
+    "check_out_time": "12:00",
+    "tax_rate": "12",
+    "service_charge": "10",
+    "booking_prefix": "BK",
+    "payment_prefix": "PAY",
+    "currency": "PHP",
+    "date_format": "Y-m-d",
+    "enable_email_notifications": "true",
+    "max_login_attempts": "5",
+    "lockout_duration": "15"
+}

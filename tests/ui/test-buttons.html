@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Button Hover Test</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="admin/assets/css/flat-design-system.css">
+    <style>
+        body {
+            padding: 40px;
+            background: #f5f5f5;
+            font-family: 'Inter', sans-serif;
+        }
+        .test-section {
+            margin-bottom: 40px;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h2 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+        .button-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+        
+        /* Debug styles to see what's happening */
+        .debug-mode .btn:hover {
+            outline: 2px solid red !important;
+        }
+        
+        /* Force fix for testing */
+        .force-fix .btn-outline:hover {
+            background-color: #2563eb !important;
+            color: white !important;
+            border-color: #2563eb !important;
+        }
+    </style>
+</head>
+<body>
+    <h1>Button Hover Test Page</h1>
+    
+    <div class="test-section">
+        <h2>Primary Buttons</h2>
+        <div class="button-row">
+            <button class="btn btn-primary">Primary Button</button>
+            <a href="#" class="btn btn-primary">Primary Link</a>
+            <button class="btn btn-primary"><i class="fas fa-plus"></i> With Icon</button>
+        </div>
+    </div>
+    
+    <div class="test-section">
+        <h2>Outline Buttons</h2>
+        <div class="button-row">
+            <button class="btn btn-outline">Outline Default</button>
+            <a href="#" class="btn btn-outline">Outline Link</a>
+            <button class="btn btn-outline"><i class="fas fa-edit"></i> Outline Icon</button>
+        </div>
+    </div>
+    
+    <div class="test-section">
+        <h2>Other Variants</h2>
+        <div class="button-row">
+            <button class="btn btn-success">Success</button>
+            <button class="btn btn-danger">Danger</button>
+            <button class="btn btn-warning">Warning</button>
+            <button class="btn btn-ghost">Ghost</button>
+        </div>
+    </div>
+    
+    <div class="test-section">
+        <h2>Outline Variants</h2>
+        <div class="button-row">
+            <button class="btn btn-outline-success">Outline Success</button>
+            <button class="btn btn-outline-danger">Outline Danger</button>
+            <button class="btn btn-outline-warning">Outline Warning</button>
+        </div>
+    </div>
+    
+    <div class="test-section debug-mode">
+        <h2>Debug Mode (Red outline on hover)</h2>
+        <div class="button-row">
+            <button class="btn btn-outline">Test Outline</button>
+            <button class="btn btn-primary">Test Primary</button>
+        </div>
+    </div>
+    
+    <div class="test-section force-fix">
+        <h2>Force Fix Test</h2>
+        <div class="button-row">
+            <button class="btn btn-outline">Should have blue background on hover</button>
+        </div>
+    </div>
+    
+    <script>
+        // Log what happens on hover
+        document.querySelectorAll('.btn').forEach(btn => {
+            btn.addEventListener('mouseenter', function() {
+                const computed = window.getComputedStyle(this);
+                console.log('Button hover:', {
+                    class: this.className,
+                    color: computed.color,
+                    backgroundColor: computed.backgroundColor,
+                    opacity: computed.opacity,
+                    visibility: computed.visibility
+                });
+            });
+        });
+    </script>
+</body>
+</html>

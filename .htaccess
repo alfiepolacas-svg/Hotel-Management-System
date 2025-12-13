@@ -1,0 +1,42 @@
+# Hotel Management System - Security Configuration
+
+# Prevent directory listing
+Options -Indexes
+
+# Follow symbolic links
+Options +FollowSymLinks
+
+# Enable URL rewriting
+RewriteEngine On
+
+# Redirect root to admin panel
+RewriteRule ^$ admin/ [L]
+
+# Protect sensitive files
+<FilesMatch "\.(sql|log|md|env|json|lock)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Protect directories
+<FilesMatch "^\.">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Prevent access to backup files
+<FilesMatch "~$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Set default charset
+AddDefaultCharset UTF-8
+
+# Disable server signature
+ServerSignature Off
+
+# Prevent MIME type sniffing
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+</IfModule>

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug Layout - Sidebar Overlap Issue</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="admin/assets/css/flat-design-system.css">
+    <link rel="stylesheet" href="admin/assets/css/flat-sidebar.css">
+    <style>
+        /* Debug styles */
+        .debug-info {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            background: rgba(0,0,0,0.8);
+            color: white;
+            padding: 1rem;
+            border-radius: 8px;
+            font-size: 12px;
+            z-index: 9999;
+            max-width: 200px;
+        }
+        
+        .content-area {
+            background: linear-gradient(45deg, #f0f0f0 25%, transparent 25%), 
+                        linear-gradient(-45deg, #f0f0f0 25%, transparent 25%), 
+                        linear-gradient(45deg, transparent 75%, #f0f0f0 75%), 
+                        linear-gradient(-45deg, transparent 75%, #f0f0f0 75%);
+            background-size: 20px 20px;
+            background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+            min-height: 80vh;
+            padding: 2rem;
+            margin: 1rem;
+            border: 2px solid #007bff;
+            border-radius: 8px;
+        }
+        
+        .overlap-indicator {
+            background-color: rgba(255, 0, 0, 0.3);
+            border: 2px dashed red;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+        
+        /* Highlight the main content area */
+        .main-content {
+            background-color: rgba(0, 255, 0, 0.1) !important;
+            border: 2px solid green;
+        }
+    </style>
+</head>
+<body>
+    <!-- Debug Information -->
+    <div class="debug-info" id="debugInfo">
+        <strong>Debug Info:</strong><br>
+        <span id="sidebarState">Sidebar: expanded</span><br>
+        <span id="mainContentMargin">Margin: 280px</span><br>
+        <span id="sidebarWidth">Sidebar Width: 280px</span><br>
+        <span id="overlapping">Overlapping: false</span>
+    </div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <i class="fas fa-hotel"></i>
+                <span class="logo-text">Hotel Manager</span>
+            </div>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="#" class="nav-link active">
+                        <span class="nav-icon"><i class="fas fa-tachometer-alt"></i></span>
+                        <span class="nav-text">Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        <span class="nav-icon"><i class="fas fa-bed"></i></span>
+                        <span class="nav-text">Rooms</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        <span class="nav-icon"><i class="fas fa-users"></i></span>
+                        <span class="nav-text">Guests</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        
+        <div class="sidebar-collapse-btn">
+            <button class="btn-collapse" id="sidebarCollapseBtn" title="Toggle Sidebar">
+                <i class="fas fa-angle-double-left"></i>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+        <div class="top-header">
+            <div class="page-title">
+                <h1>Layout Debug Test</h1>
+                <p class="page-subtitle">Testing sidebar overlap issue</p>
+            </div>
+        </div>
+        
+        <div class="content-area">
+            <h2>Main Content Area</h2>
+            <p>This is the main content that should NOT be overlapped by the sidebar.</p>
+            
+            <div class="overlap-indicator">
+                <strong>Overlap Test Zone</strong>
+                <p>If you can see the sidebar covering this red-bordered area when it's collapsed and you hover over it, then there's an overlap issue.</p>
+            </div>
+            
+            <div class="card" style="margin: 2rem 0;">
+                <div class="card-header">
+                    <h3 class="card-title">Test Actions</h3>
+                </div>
+                <div class="card-body">
+                    <button class="btn btn-primary" onclick="toggleSidebar()">Toggle Sidebar</button>
+                    <button class="btn btn-secondary" onclick="addContent()">Add More Content</button>
+                    <button class="btn btn-warning" onclick="checkOverlap()">Check Overlap</button>
+                    
+                    <div style="margin-top: 1rem;">
+                        <h4>Test Steps:</h4>
+                        <ol>
+                            <li>Click "Toggle Sidebar" to collapse it</li>
+                            <li>Move your mouse over the collapsed sidebar</li>
+                            <li>Check if the sidebar covers this main content area</li>
+                            <li>The green-bordered main content should never be covered</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="extraContent">
+                <!-- Dynamic content will be added here -->
+            </div>
+        </div>
+    </main>
+
+    <!-- JavaScript -->
+    <script src="admin/assets/js/navigation.js"></script>
+    
+    <script>
+        let contentCounter = 0;
+        
+        function updateDebugInfo() {
+            const sidebar = document.getElementById('sidebar');
+            const mainContent = document.getElementById('mainContent');
+            const debugInfo = document.getElementById('debugInfo');
+            
+            const isCollapsed = sidebar.classList.contains('collapsed');
+            const isManualCollapse = sidebar.classList.contains('manual-collapse');
+            const mainMargin = window.getComputedStyle(mainContent).marginLeft;
+            const sidebarWidth = window.getComputedStyle(sidebar).width;
+            
+            document.getElementById('sidebarState').textContent = 
+                `Sidebar: ${isCollapsed ? 'collapsed' : 'expanded'}${isManualCollapse ? ' (manual)' : ''}`;
+            document.getElementById('mainContentMargin').textContent = `Margin: ${mainMargin}`;
+            document.getElementById('sidebarWidth').textContent = `Sidebar Width: ${sidebarWidth}`;
+            
+            // Check for potential overlap
+            const sidebarRect = sidebar.getBoundingClientRect();
+            const mainRect = mainContent.getBoundingClientRect();
+            const overlapping = sidebarRect.right > mainRect.left;
+            
+            document.getElementById('overlapping').textContent = `Overlapping: ${overlapping}`;
+            document.getElementById('overlapping').style.color = overlapping ? 'red' : 'green';
+        }
+        
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const mainContent = document.getElementById('mainContent');
+            
+            if (sidebar.classList.contains('collapsed')) {
+                sidebar.classList.remove('collapsed');
+                sidebar.classList.remove('manual-collapse');
+                mainContent.classList.remove('expanded');
+            } else {
+                sidebar.classList.add('collapsed');
+                sidebar.classList.add('manual-collapse');
+                mainContent.classList.add('expanded');
+            }
+            
+            setTimeout(updateDebugInfo, 100);
+        }
+        
+        function addContent() {
+            contentCounter++;
+            const extraContent = document.getElementById('extraContent');
+            const newContent = document.createElement('div');
+            newContent.className = 'card';
+            newContent.style.margin = '1rem 0';
+            newContent.innerHTML = `
+                <div class="card-body">
+                    <h4>Dynamic Content Block ${contentCounter}</h4>
+                    <p>This is additional content block number ${contentCounter}. It helps test if the layout maintains proper spacing as content grows.</p>
+                </div>
+            `;
+            extraContent.appendChild(newContent);
+        }
+        
+        function checkOverlap() {
+            updateDebugInfo();
+            
+            const sidebar = document.getElementById('sidebar');
+            const mainContent = document.getElementById('mainContent');
+            
+            const sidebarRect = sidebar.getBoundingClientRect();
+            const mainRect = mainContent.getBoundingClientRect();
+            
+            if (sidebarRect.right > mainRect.left) {
+                alert(' OVERLAP DETECTED!\nSidebar is covering main content.');
+            } else {
+                alert(' NO OVERLAP\nLayout is working correctly.');
+            }
+        }
+        
+        // Update debug info periodically
+        setInterval(updateDebugInfo, 1000);
+        
+        // Initial update
+        setTimeout(updateDebugInfo, 100);
+    </script>
+</body>
+</html>
